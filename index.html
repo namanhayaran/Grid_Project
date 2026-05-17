@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Portfolio Bento Grid</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Inter, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: #d9d9d9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        overflow: auto;
+      }
+
+      .frame {
+        width: 1200px;
+        background: #050505;
+        border-radius: 40px;
+        padding: 18px;
+
+        box-shadow:
+          0 25px 50px rgba(0, 0, 0, 0.35),
+          inset 0 0 0 2px rgba(255, 255, 255, 0.03);
+
+        overflow: hidden;
+      }
+
+      .grid {
+        display: grid;
+
+        grid-template-columns:
+          1.4fr
+          0.65fr
+          0.65fr
+          0.9fr;
+
+        grid-template-rows:
+          280px
+          280px
+          230px;
+
+        gap: 14px;
+      }
+
+      .card {
+        background: #0d0d0d;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        overflow: hidden;
+        position: relative;
+        color: #fff;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+
+        background: radial-gradient(
+          circle at top left,
+          #1a1a1a 0%,
+          #0b0b0b 100%
+        );
+      }
+
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .profile img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+      }
+
+      .profile h4 {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .profile p {
+        color: #7d7d7d;
+        font-size: 12px;
+        margin-top: 2px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+        line-height: 1.2;
+        font-weight: 500;
+        max-width: 500px;
+      }
+
+      .hero-text {
+        color: #7f7f7f;
+        font-size: 15px;
+        line-height: 1.7;
+        max-width: 500px;
+      }
+
+      .small-image {
+        padding: 12px;
+        background: #111;
+      }
+
+      .small-image img {
+        border-radius: 18px;
+      }
+
+      .social {
+        padding: 18px;
+
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+
+        grid-auto-rows: 65px;
+
+        gap: 12px;
+      }
+
+      .icon {
+        background: #111;
+        border-radius: 18px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 22px;
+
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      .icon:hover {
+        background: #1c1c1c;
+        transform: translateY(-4px);
+      }
+
+      .profile-tech {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        background: none;
+        border: none;
+      }
+
+      .profile-photo {
+        background: #0d0d0d;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .tech {
+        background: #0d0d0d;
+        border-radius: 24px;
+        padding: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .tech p {
+        color: #7f7f7f;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .tech h3 {
+        font-size: 28px;
+        font-weight: 500;
+      }
+
+      .tech-icons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .tech-box {
+        height: 58px;
+        background: #141414;
+        border-radius: 14px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 20px;
+        color: #fff;
+      }
+
+      .laptop {
+        padding: 10px;
+      }
+
+      .laptop img {
+        border-radius: 18px;
+      }
+
+      .resource {
+        padding: 28px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .resource p {
+        color: #7f7f7f;
+        font-size: 13px;
+      }
+
+      .resource h2 {
+        font-size: 24px;
+        line-height: 1.4;
+        font-weight: 500;
+        max-width: 250px;
+      }
+
+      .arrow {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 50%;
+        background: #141414;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        align-self: flex-end;
+
+        font-size: 18px;
+      }
+
+      .toggle-card {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .toggle {
+        width: 90px;
+        height: 42px;
+        background: #151515;
+        border-radius: 50px;
+        position: relative;
+      }
+
+      .toggle::before {
+        content: "";
+
+        position: absolute;
+
+        width: 34px;
+        height: 34px;
+
+        border-radius: 50%;
+        background: #fff;
+
+        top: 4px;
+        right: 4px;
+      }
+
+      .learning {
+        grid-column: span 2;
+
+        padding: 30px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        overflow: hidden;
+      }
+
+      .learning-content {
+        max-width: 480px;
+      }
+
+      .learning h2 {
+        font-size: 34px;
+        line-height: 1.2;
+
+        margin-bottom: 20px;
+
+        font-weight: 500;
+      }
+
+      .learning p {
+        color: #7f7f7f;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .plus-box {
+        width: 130px;
+        height: 130px;
+
+        border-radius: 28px;
+        background: #111;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 70px;
+        color: #2f2f2f;
+      }
+
+      .contact {
+        grid-column: span 2;
+
+        padding: 30px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .contact p {
+        color: #7f7f7f;
+        font-size: 14px;
+      }
+
+      .contact h2 {
+        font-size: 34px;
+        line-height: 1.2;
+
+        font-weight: 500;
+        margin-top: 10px;
+      }
+
+      .contact-text {
+        color: #7f7f7f;
+        font-size: 15px;
+        line-height: 1.7;
+
+        max-width: 450px;
+      }
+
+      .contact .arrow {
+        position: absolute;
+        bottom: 30px;
+        right: 30px;
+      }
+
+      @media (max-width: 1100px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto;
+        }
+
+        .learning,
+        .contact {
+          grid-column: span 2;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 15px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .learning,
+        .contact {
+          grid-column: span 1;
+        }
+
+        .hero h1 {
+          font-size: 30px;
+        }
+
+        .learning {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 30px;
+        }
+
+        .learning h2 {
+          font-size: 28px;
+        }
+
+        .contact h2 {
+          font-size: 30px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="frame">
+      <div class="grid">
+        <div class="card hero">
+          <div class="profile">
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=500&auto=format&fit=crop"
+            />
+
+            <div>
+              <h4>Hi, I'm Jane.</h4>
+              <p>Designer</p>
+            </div>
+          </div>
+
+          <h1>Designing with purpose, innovating with passion.</h1>
+
+          <div class="hero-text">
+            I constantly explore new tools and techniques to design impactful
+            and user-friendly digital solutions.
+          </div>
+        </div>
+
+        <div class="card small-image">
+          <img
+            src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=600&auto=format&fit=crop"
+          />
+        </div>
+
+        <div class="card small-image">
+          <img
+            src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=600&auto=format&fit=crop"
+          />
+        </div>
+
+        <div class="card social">
+          <div class="icon">f</div>
+          <div class="icon">𝕏</div>
+          <div class="icon">◎</div>
+
+          <div class="icon">in</div>
+          <div class="icon">◌</div>
+          <div class="icon">Bē</div>
+        </div>
+
+        <div class="profile-tech">
+          <div class="profile-photo">
+            <img
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=700&auto=format&fit=crop"
+            />
+          </div>
+
+          <div class="tech">
+            <div>
+              <p>Tech Arsenal</p>
+              <h3>Stack I Use</h3>
+            </div>
+
+            <div class="tech-icons">
+              <div class="tech-box">F</div>
+              <div class="tech-box">S</div>
+              <div class="tech-box">R</div>
+
+              <div class="tech-box">N</div>
+              <div class="tech-box">W</div>
+              <div class="tech-box">D</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card laptop">
+          <img
+            src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop"
+          />
+        </div>
+
+        <div class="card resource">
+          <div>
+            <p>Resources</p>
+
+            <h2>Resources to Speed your workflow</h2>
+          </div>
+
+          <div class="arrow">↗</div>
+        </div>
+
+        <div class="card toggle-card">
+          <div class="toggle"></div>
+        </div>
+
+        <div class="card learning">
+          <div class="learning-content">
+            <h2>Currently, I am learning Framer.</h2>
+
+            <p>
+              I am also sharpening my skills in web design and constantly
+              practicing to refine my craft and create better user experiences.
+            </p>
+          </div>
+
+          <div class="plus-box">+</div>
+        </div>
+
+        <div class="card contact">
+          <div>
+            <p>Say hello 👋</p>
+
+            <h2>Let's Work Together</h2>
+          </div>
+
+          <div class="contact-text">
+            Let's create something unique together! I'm excited to collaborate.
+          </div>
+
+          <div class="arrow">↗</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
